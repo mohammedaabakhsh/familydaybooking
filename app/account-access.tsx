@@ -1,0 +1,65 @@
+import { Mail } from "lucide-react";
+
+export function PersonalData() {
+  return (
+    <div className="account-fields">
+      <p>الاسم ورقم الجوال مطلوبان عند أول حجز. هذه الصفحة للعرض فقط.</p>
+      <label>
+        الاسم الكامل
+        <input type="text" required disabled />
+      </label>
+      <label>
+        رقم الجوال
+        <input type="tel" dir="ltr" placeholder="05XXXXXXXX" required disabled />
+      </label>
+      <label>
+        البريد الإلكتروني (اختياري)
+        <input type="email" dir="ltr" disabled />
+      </label>
+      <fieldset className="account-gender" disabled>
+        <legend>الجنس (اختياري)</legend>
+        <div className="filter-row account-gender-options">
+          <button type="button">ذكر</button>
+          <button type="button">أنثى</button>
+        </div>
+      </fieldset>
+      <button className="primary" type="button" disabled>
+        حفظ التعديلات
+      </button>
+    </div>
+  );
+}
+
+export function LoginMethods() {
+  return (
+    <div className="booking-login-methods" role="group" aria-label="طريقة تسجيل الدخول">
+      <button className="primary login-apple" type="button" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.1 0c.2 1.5-.5 3-1.4 4.1-1 1.1-2.5 1.9-3.9 1.8-.2-1.5.5-3 1.4-4C14.1.9 15.7.1 17.1 0ZM21.7 8.2a5.1 5.1 0 0 0-2.6 4.5c0 3.2 2.8 4.3 3 4.4-.4 1.3-1 2.5-1.8 3.7-1.1 1.7-2.2 3.2-3.9 3.2-1.5 0-2.1-1-4.1-1s-2.6 1-4.1 1c-1.6 0-2.8-1.6-4-3.3C2.1 17.6.4 12 2.7 8.6a6.1 6.1 0 0 1 5.2-3c1.6 0 3.3 1.1 4.2 1.1s3-1.3 4.9-1.1c.8 0 3.1.3 4.7 2.6Z" />
+        </svg>
+        المتابعة باستخدام Apple
+      </button>
+      <button className="secondary" type="button" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="#4285F4"
+            d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.8c2.3-2.1 3.6-5.1 3.6-8.8Z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.8-3a7.1 7.1 0 0 1-4.1 1.2c-3.2 0-5.9-2.1-6.9-5H1.2v3.1A12 12 0 0 0 12 24Z"
+          />
+          <path fill="#FBBC05" d="M5.1 14.3a7.3 7.3 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8Z" />
+          <path
+            fill="#EA4335"
+            d="M12 4.7c1.8 0 3.4.6 4.6 1.8L20 3.1A11.7 11.7 0 0 0 12 0 12 12 0 0 0 1.2 6.6l3.9 3.1a7.3 7.3 0 0 1 6.9-5Z"
+          />
+        </svg>
+        المتابعة باستخدام Google
+      </button>
+      <button className="secondary" type="button" disabled>
+        <Mail size={20} aria-hidden="true" /> المتابعة بالبريد الإلكتروني
+      </button>
+    </div>
+  );
+}

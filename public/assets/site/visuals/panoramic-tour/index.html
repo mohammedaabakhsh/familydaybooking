@@ -1,0 +1,151 @@
+<!doctype html>
+<html class="resort-visual resort-details" lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../../" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>استكشف مرافق البيت البانورامي من الداخل</title>
+    <link
+      rel="preload"
+      href="fonts/tajawal/tajawal-arabic-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/tajawal/tajawal-arabic-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="site/visuals/assets/css/tajawal.css" />
+    <link rel="stylesheet" href="site/visuals/assets/dome-tour.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #04111e;
+      }
+      body {
+        color: #f4f8fa;
+        font-family: Tajawal, sans-serif;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      a {
+        color: inherit;
+      }
+      .tour-page {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 8px 16px;
+      }
+      .tour-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      noscript {
+        display: block;
+        margin: 30px;
+        text-align: center;
+      }
+    </style>
+    <link rel="stylesheet" href="site/visuals/assets/tour-layout.css" />
+    <link rel="stylesheet" href="site/visuals/assets/panoramic-tour.css" />
+    <link rel="stylesheet" href="site/visuals/assets/tour-viewport.css" />
+    <style>
+      @media (max-width: 599px) {
+        #ov #panoramic-tour .dt-details:not(.is-empty) {
+          width: max-content;
+          max-width: calc(100% - 20px);
+          justify-self: center;
+          box-sizing: border-box;
+          margin-inline: auto;
+          padding: 8px 10px;
+        }
+        #ov #panoramic-tour .dt-cards:not(.is-scrollable) {
+          display: flex;
+          justify-content: center;
+          align-items: stretch;
+          gap: 7px;
+          width: max-content;
+          max-width: 100%;
+        }
+        #ov #panoramic-tour .dt-cards:not(.is-scrollable) .dt-card {
+          flex: 0 0 clamp(98px, calc((100vw - 76px) / 3), 200px);
+          width: clamp(98px, calc((100vw - 76px) / 3), 200px);
+          min-width: 0;
+          box-sizing: border-box;
+        }
+        #ov #panoramic-tour .dt-cards.is-scrollable {
+          display: flex;
+          grid-template-columns: none;
+          overflow-x: auto;
+          direction: rtl;
+          overscroll-behavior-x: contain;
+          scroll-snap-type: x proximity;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          padding: 1px 1px 4px;
+        }
+        #ov #panoramic-tour .dt-cards.is-scrollable::-webkit-scrollbar {
+          display: none;
+        }
+        #ov #panoramic-tour .dt-cards.is-scrollable .dt-card {
+          flex: 0 0 108px;
+          min-width: 108px;
+          scroll-snap-align: start;
+        }
+        #ov #panoramic-tour .dt-swipe-hint {
+          display: flex !important;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          margin: 6px 0 0;
+          color: #8fcbd6;
+          font-size: 11px;
+        }
+        #ov #panoramic-tour .dt-card strong {
+          overflow-wrap: normal;
+          word-break: normal;
+          text-wrap: balance;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="site/visuals/assets/tour-cards.css" />
+    <link rel="stylesheet" href="site/visuals/assets/tour-card-theme.css" />
+    <link rel="stylesheet" href="site/visuals/assets/tour-spec-navigation.css" />
+    <link rel="stylesheet" href="site/visuals/frame.css" />
+    <link rel="stylesheet" href="site/visuals/resort-tour.css" />
+    <link rel="stylesheet" href="css/specification-measurements.css" />
+    <link rel="stylesheet" href="site/visuals/assets/css/image-feedback.css" />
+  </head>
+  <body data-tour="panoramic">
+    <div class="tour-page">
+      <main id="ov" class="fd-has-dome-tour">
+        <div id="panoramic-tour-host">
+          <section
+            id="panoramic-tour"
+            class="dt-tour"
+            lang="ar"
+            dir="rtl"
+            aria-label="استكشف مرافق البيت البانورامي من الداخل"
+          ></section>
+        </div>
+        <noscript>فعّل JavaScript لعرض الاستكشاف التفاعلي.</noscript>
+      </main>
+    </div>
+    <script src="js/specification-measurements.js"></script>
+    <script src="site/visuals/assets/js/image-feedback.js"></script>
+    <script src="site/visuals/resort-tour.js"></script>
+    <script src="site/visuals/assets/resort-data.js"></script>
+    <script src="site/visuals/assets/tour-common.js"></script>
+  </body>
+</html>

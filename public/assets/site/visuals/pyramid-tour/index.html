@@ -1,0 +1,228 @@
+<!doctype html>
+<html class="resort-visual resort-details" lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../../" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>استكشف مرافق الكوخ الهرمي من الداخل</title>
+    <link
+      rel="preload"
+      href="fonts/tajawal/tajawal-arabic-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/tajawal/tajawal-arabic-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="site/visuals/assets/css/tajawal.css" />
+    <link rel="stylesheet" href="site/visuals/assets/dome-tour.css" />
+    <link rel="stylesheet" href="site/visuals/assets/tour-page.css" />
+    <style>
+      /* Layout specific to this tour; common presentation is in tour-page.css. */
+      @media (min-width: 900px) {
+        #ov .dt-label--kitchen {
+          left: 19%;
+          right: auto;
+          top: 0;
+          bottom: auto;
+        }
+        #ov .dt-label--bathroom {
+          right: 19%;
+          left: auto;
+          top: 0;
+          bottom: auto;
+        }
+        #ov .dt-label--tub {
+          left: 0;
+          right: auto;
+          top: 20%;
+          bottom: auto;
+        }
+        #ov .dt-label--bedroom {
+          right: 0;
+          left: auto;
+          top: 20%;
+          bottom: auto;
+        }
+        #ov .dt-label--pool {
+          left: 12%;
+          right: auto;
+          top: auto;
+          bottom: 0;
+        }
+        #ov .dt-label--outdoor {
+          right: 12%;
+          left: auto;
+          top: auto;
+          bottom: 0;
+        }
+      }
+      @media (min-width: 600px) {
+        #ov .dt-stage {
+          padding: 56px 0 54px;
+        }
+        #ov .dt-image {
+          width: 94%;
+        }
+        #ov .dt-label {
+          width: 26%;
+          font-size: 13px;
+        }
+        #ov .dt-label--kitchen {
+          left: 0;
+          right: auto;
+          top: 0;
+          bottom: auto;
+        }
+        #ov .dt-label--bathroom {
+          left: 37%;
+          right: auto;
+          top: 0;
+          bottom: auto;
+        }
+        #ov .dt-label--bedroom {
+          left: auto;
+          right: 0;
+          top: 0;
+          bottom: auto;
+        }
+        #ov .dt-label--living {
+          left: 0;
+          right: auto;
+          top: 21%;
+          bottom: auto;
+        }
+        #ov .dt-label--tub {
+          left: auto;
+          right: 0;
+          top: 21%;
+          bottom: auto;
+        }
+        #ov .dt-label--outdoor {
+          left: 12%;
+          right: auto;
+          top: auto;
+          bottom: 0;
+        }
+        #ov .dt-label--pool {
+          left: auto;
+          right: 12%;
+          top: auto;
+          bottom: 0;
+        }
+      }
+      @media (max-width: 599px) {
+        #ov .dt-labels .dt-label:last-child {
+          grid-column: 2;
+        }
+        #ov .dt-image {
+          width: 96%;
+          margin-top: 8px;
+        }
+      }
+      @media (min-width: 900px) {
+        #ov .dt-stage {
+          padding: 54px 0 0;
+        }
+        #ov .dt-image {
+          width: 78%;
+        }
+        #ov .dt-label--outdoor {
+          left: 0;
+          right: auto;
+          top: 58%;
+          bottom: auto;
+          width: 20%;
+        }
+        #ov .dt-label--pool {
+          left: auto;
+          right: 0;
+          top: 76%;
+          bottom: auto;
+          width: 20%;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="site/visuals/assets/tour-layout.css" />
+    <link rel="stylesheet" href="site/visuals/assets/tour-image-edges.css" />
+    <link rel="stylesheet" href="site/visuals/assets/tour-viewport.css" />
+    <style>
+      @media (max-width: 599px) {
+        #ov #pyramid-tour .dt-details:not(.is-empty) {
+          width: max-content;
+          max-width: calc(100% - 20px);
+          justify-self: center;
+          box-sizing: border-box;
+          margin-inline: auto;
+          padding: 8px 10px;
+        }
+        #ov #pyramid-tour .dt-cards:not(.is-scrollable) {
+          display: flex;
+          justify-content: center;
+          gap: 7px;
+          width: max-content;
+          max-width: 100%;
+        }
+        #ov #pyramid-tour .dt-cards:not(.is-scrollable) .dt-card {
+          flex: 0 0 clamp(98px, calc((100vw - 76px) / 3), 200px);
+          width: clamp(98px, calc((100vw - 76px) / 3), 200px);
+          min-width: 0;
+          box-sizing: border-box;
+        }
+        #ov #pyramid-tour .dt-cards.is-scrollable {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x proximity;
+          direction: rtl;
+        }
+        #ov #pyramid-tour .dt-cards.is-scrollable .dt-card {
+          flex: 0 0 108px;
+          min-width: 108px;
+        }
+        #ov #pyramid-tour .dt-swipe-hint {
+          display: flex !important;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          margin: 6px 0 0;
+          color: #8fcbd6;
+          font-size: 11px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="site/visuals/assets/tour-cards.css" />
+    <link rel="stylesheet" href="site/visuals/assets/tour-card-theme.css" />
+    <link rel="stylesheet" href="site/visuals/assets/tour-spec-navigation.css" />
+    <link rel="stylesheet" href="site/visuals/frame.css" />
+    <link rel="stylesheet" href="site/visuals/resort-tour.css" />
+    <link rel="stylesheet" href="css/specification-measurements.css" />
+    <link rel="stylesheet" href="site/visuals/assets/css/image-feedback.css" />
+  </head>
+  <body data-tour="pyramid">
+    <div class="tour-page">
+      <main id="ov" class="fd-has-dome-tour">
+        <div id="pyramid-tour-host">
+          <section
+            id="pyramid-tour"
+            class="dt-tour"
+            lang="ar"
+            dir="rtl"
+            aria-label="استكشف مرافق الكوخ الهرمي من الداخل"
+          ></section>
+        </div>
+        <noscript>فعّل JavaScript لعرض الاستكشاف التفاعلي.</noscript>
+      </main>
+    </div>
+    <script src="js/specification-measurements.js"></script>
+    <script src="site/visuals/assets/js/image-feedback.js"></script>
+    <script src="site/visuals/resort-tour.js"></script>
+    <script src="site/visuals/assets/resort-data.js"></script>
+    <script src="site/visuals/assets/tour-common.js"></script>
+  </body>
+</html>
