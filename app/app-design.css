@@ -2634,10 +2634,6 @@ html:has(.booking-in-progress) {
 .review-sticky-action .primary {
   min-width: 0;
 }
-.review-confirm-note {
-  margin: 18px 0;
-  text-align: center;
-}
 @media (min-width: 700px) {
   .app-header.home-header {
     padding: calc(10px + env(safe-area-inset-top, 0px)) 28px 32px;
@@ -3159,9 +3155,6 @@ html:has(.booking-in-progress) {
 }
 .booking-login-methods .secondary:hover {
   background: white;
-}
-.account-login p {
-  font-size: 0.9rem;
 }
 .booking-in-progress .view-dates {
   padding-bottom: calc(130px + env(safe-area-inset-bottom));

@@ -437,7 +437,6 @@ export function AccountInfo({
         <section className="account-login">
           <h2>اختر طريقة تسجيل الدخول</h2>
           <LoginMethods />
-          <p>تسجيل الدخول غير متاح في نسخة العرض.</p>
         </section>
       )}
       {id === "notifications" && <Preferences />}

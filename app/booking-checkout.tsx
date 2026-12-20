@@ -1,14 +1,7 @@
 import { CalendarDays, Waves, Check, UsersRound, X } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { Dispatch, SetStateAction } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogClose, DialogTrigger } from "@/components/ui/dialog";
 import { LoginMethods } from "./account-access";
 import type { DateField } from "./booking-navigation";
 import { getAllowedAddons } from "./booking-addons";
@@ -257,16 +250,19 @@ export function BookingCheckout({
           </div>
         ))}
       </details>
-      <p className="browse-hint review-confirm-note">نسخة تجريبية. لا يتم تأكيد الحجز أو الدفع هنا.</p>
       <Dialog>
-        <DialogContent className="fd-dialog booking-login-dialog" showCloseButton={false} dir="rtl">
+        <DialogContent
+          className="fd-dialog booking-login-dialog"
+          showCloseButton={false}
+          dir="rtl"
+          aria-describedby={undefined}
+        >
           <DialogClose asChild>
             <button className="dialog-close icon-button" aria-label="إغلاق">
               <X size={23} />
             </button>
           </DialogClose>
           <DialogTitle>تسجيل الدخول</DialogTitle>
-          <DialogDescription>تسجيل الدخول غير متاح في نسخة العرض.</DialogDescription>
           <LoginMethods />
         </DialogContent>
         <div className="sticky-action review-sticky-action">
