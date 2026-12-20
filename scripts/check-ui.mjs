@@ -42,6 +42,7 @@ async function visit(route, width, check) {
   try {
     await page.goto(base + "#" + route);
     await check(page, (name) => page.getByRole("button", { name, exact: true }).click());
+    await checkTypography(page.locator("body"));
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth),
       width,
@@ -56,10 +57,36 @@ async function visit(route, width, check) {
   }
 }
 
+// Check both scripts. The digits in a price use the Latin subset of Tajawal.
+async function checkTypography(scope) {
+  const mismatches = await scope.evaluate(async (root) => {
+    await document.fonts.ready;
+    return [...root.querySelectorAll("*")]
+      .filter((el) => {
+        if (!el.getClientRects().length) return false;
+        const hasText = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+        return (
+          (hasText || el.matches("input, select, textarea")) &&
+          !getComputedStyle(el).fontFamily.startsWith("Tajawal")
+        );
+      })
+      .map((el) => el.outerHTML.slice(0, 100));
+  });
+  assert.deepEqual(mismatches, []);
+}
+
 async function checkDesktopOffers(page, click) {
   const tiles = page.locator(".home-offer-tile");
   await tiles.first().waitFor();
-  await page.evaluate(() => document.fonts.ready);
+  const loaded = await page.evaluate(async () => {
+    const results = await Promise.all(
+      [400, 500, 700].flatMap((weight) =>
+        ["يوم العائلة", "Family Day 199"].map((text) => document.fonts.load(weight + " 15px Tajawal", text)),
+      ),
+    );
+    return results.every((faces) => faces.length > 0 && faces.every((face) => face.status === "loaded"));
+  });
+  assert.ok(loaded, "Tajawal Arabic and Latin fonts");
   const rects = await tiles.evaluateAll((nodes) =>
     nodes.map((node) => node.getBoundingClientRect().toJSON()),
   );
@@ -208,6 +235,7 @@ async function checkIllustratedTour(page, unit) {
     assert.equal(await marker.getAttribute("aria-pressed"), "true", unit.name);
     assert.ok((await frame.locator(".dt-details, .cm-details").innerText()).trim(), unit.name);
   }
+  await checkTypography(frame.locator("body"));
   await page.locator(".exploration-close").click();
   await page.locator("iframe.exploration-frame").waitFor({ state: "detached" });
 }
@@ -217,12 +245,19 @@ async function checkServicePrices(scope, expected) {
   assert.deepEqual(await prices.allTextContents(), expected);
   const styles = await prices.evaluateAll((nodes) =>
     nodes.map((node) => {
-      const { color, fontWeight, fontSize } = getComputedStyle(node);
-      return { color, fontWeight, fontSize, selected: !!node.closest('button[aria-pressed="true"]') };
+      const { color, fontWeight, fontSize, fontFamily } = getComputedStyle(node);
+      return {
+        color,
+        fontWeight,
+        fontSize,
+        fontFamily,
+        selected: !!node.closest('button[aria-pressed="true"]'),
+      };
     }),
   );
   for (const style of styles) {
     assert.equal(style.color, style.selected ? "rgb(255, 255, 255)" : "rgb(20, 125, 137)");
+    assert.match(style.fontFamily, /^Tajawal\b/);
     assert.equal(style.fontWeight, "700");
     assert.equal(style.fontSize, "15px");
   }
